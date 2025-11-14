@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Deck View</title>
+</head>
+<body>
+    <a href="{% url 'cards:index' %}">All decks</a>
+    <br>
+    {% if this_deck %}
+        <a href="{% url 'cards:deck edit' this_deck.id %}">Edit this deck</a>
+        <ul>
+            {% for card in this_deck.card_set.all %}
+                <li><a href="{% url 'cards:question' card.id %}"> {{ card.question_text }} </a></li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>This deck doesn't exist.</p>
+    {% endif %}
+</body>
+</html>

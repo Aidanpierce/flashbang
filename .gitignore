@@ -1,0 +1,13 @@
+# Big directories
+/bin
+/lib
+**/node_modules/
+
+# misc unneeded
+pyvenv.cfg
+/.idea
+**/.DS_STORE
+src/db.sqlite3
+
+# caches
+**/__pycache__

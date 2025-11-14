@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hello World!</title>
+    {% load static %}
+</head>
+<body>
+    <div>
+        <p id="helloWorld" >Nothing to see here. Sorry</p>
+        <button id="changeButton">Change it!</button>
+    </div>
+
+    <script>
+        (function() {
+
+            console.log("ready!");
+
+            const helloUrl = "{% url 'cards:hello world' %}"
+
+            // Insert content "Hello World! into hello_world block
+            const changeButton = document.getElementById("changeButton")
+            changeButton.addEventListener("click", () => {
+                helloWorld(helloUrl)
+            })
+
+        })();
+    </script>
+</body>
+</html>

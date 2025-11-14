@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Decks</title>
+</head>
+<body>
+    {% if deck_list %}
+        <ul>
+            {% for deck in deck_list %}
+                <!-- This will be yellow. url 'name' <parameter> links to and passes into
+                     the url path as defined in urls.py with name='name'.-->
+                <li><a href="{% url 'cards:deck view' deck.id %}"> {{ deck.name }} </a></li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>There's no decks for some reason. Sorry!</p>
+    {% endif %}
+
+
+    <button id="newDeckButton"> Make a new Deck! </button>
+</body>
+</html>

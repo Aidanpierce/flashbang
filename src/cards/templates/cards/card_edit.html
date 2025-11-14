@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Card Edit</title>
+</head>
+<body>
+<form action="{% url 'cards:card edit' card.id %}" method="post">
+    {% csrf_token %}
+    <fieldset>
+        <legend><h1>Edit Your Card!</h1></legend>
+        {% if error_message %}<p><strong>{{ error_message }}</strong></p>{% endif %}
+        <br>
+        <label for="questionText">Question: </label>
+        <input type="text" name="questionText" id="questionText" value="{{ card.question_text }}">
+        <br>
+        <label for="answerText">Answer: </label>
+        <input type="text" name="answerText" id="answerText" value="{{ card.answer_text }}">
+    </fieldset>
+    <input type="submit" value="Save">
+</form>
+</body>
+</html>

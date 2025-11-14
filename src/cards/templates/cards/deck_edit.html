@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Deck</title>
+</head>
+<body>
+
+<ul>
+    <a href="{% url 'cards:deck view' this_deck.id %}">View {{ this_deck.name }}</a>
+    <h1>Editing deck: {{ this_deck.name }}</h1>
+    {% if card_list %}
+        {% for card in card_list %}
+            <li>
+                <a href="{% url 'cards:card edit' card.id %}">Edit card: {{ card.question_text }}</a>
+            </li>
+        {% endfor %}
+    {% endif %}
+</ul>
+
+</body>
+</html>
